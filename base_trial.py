@@ -275,7 +275,16 @@ class BaseTrial:
         self.metrics["error"]["vel"] /= len(self.eval_times)
 
     # === visualization === #
-    def visualize_map(self, draw_result=True, show=True, save_dir=None):
+    def visualize_map(
+        self,
+        draw_result=True,
+        show=True,
+        save_dir=None,
+        node_link_color="black",
+        ylim=None,
+        xlim=None,
+        save_filename="map.png",
+    ):
         fig, ax = plt.subplots(figsize=(8, 4))
         plt.gca().set_aspect("equal")
 
@@ -284,7 +293,7 @@ class BaseTrial:
             link: Link
             r = link.corner.viz_poly
             r = copy(r)
-            r.set_color("black")
+            r.set_color(node_link_color)
             ax.add_patch(r)
             # ax.plot(
             #     [link.entrance_point.x, link.exit_point.x],
@@ -298,7 +307,7 @@ class BaseTrial:
             node: Node
             r = node.corner.viz_poly
             r = copy(r)
-            r.set_color("black")
+            r.set_color(node_link_color)
             # ax.text(node.center.x, node.center.y, node.id, color="blue", fontsize=10, ha="center", va="center")
             ax.add_patch(r)
         for sensor in self.infos:
@@ -345,13 +354,17 @@ class BaseTrial:
                         ax.add_patch(confidence_ellipse)
         ax.set_xlabel("x [m]")
         ax.set_ylabel("y [m]")
-        # ax.set_ylim(40, 60)
-        # ax.set_xlim(-25, 125)
-        ax.legend()
+        if ylim is not None:
+            ax.set_ylim(ylim[0], ylim[1])
+        if xlim is not None:
+            ax.set_xlim(xlim[0], xlim[1])
+        handles, labels = ax.get_legend_handles_labels()
+        if len(handles) > 0:
+            ax.legend()
         if save_dir is None:
-            plt.savefig(os.path.join(self.save_dir, "map.png"))
+            plt.savefig(os.path.join(self.save_dir, save_filename))
         else:
-            plt.savefig(os.path.join(save_dir, "map.png"))
+            plt.savefig(os.path.join(save_dir, save_filename))
         if show:
             plt.show()
         plt.close()

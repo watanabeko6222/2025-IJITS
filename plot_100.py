@@ -444,7 +444,7 @@ if __name__ == "__main__":
     opt_solution = np.load(base_dir / "opt_solutions.pkl", allow_pickle=True)
     opt_value = np.load(base_dir / "opt_values.pkl", allow_pickle=True)
     
-    save_dir = "analysis" / base_dir
+    save_dir = Path("plot") / str(road_length)
     
     # sort by cost
     sorted_idx = np.argsort(opt_value[:, 1])

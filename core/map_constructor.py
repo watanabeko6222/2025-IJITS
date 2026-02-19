@@ -6,7 +6,10 @@ from dataclasses import dataclass
 import matplotlib.patches as patches
 import matplotlib.pyplot as plt
 import numpy as np
-from enu_transformation import ENU
+try:
+    from core.enu_transformation import ENU
+except ModuleNotFoundError:
+    from enu_transformation import ENU
 
 plt.style.use("ggplot")
 plt.rcParams["font.family"] = "Times New Roman"

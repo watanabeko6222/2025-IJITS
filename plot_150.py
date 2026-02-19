@@ -465,7 +465,7 @@ if __name__ == "__main__":
     
     print(all_solution.shape)
     
-    save_dir = "analysis" / base_dir
+    save_dir = Path("plot") / str(road_length)
     
     # sort by cost
     sorted_idx = np.argsort(opt_value[:, 1])

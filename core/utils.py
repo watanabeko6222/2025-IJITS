@@ -1,6 +1,9 @@
 import matplotlib.patches as patches
 import numpy as np
-from map_constructor import Point
+try:
+    from core.map_constructor import Point
+except ModuleNotFoundError:
+    from map_constructor import Point
 from scipy.integrate import nquad
 from scipy.stats import chi2, multivariate_normal
 

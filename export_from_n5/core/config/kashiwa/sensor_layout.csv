@@ -1,4 +1,0 @@
-pos_x,pos_y,pos_theta[deg],effective_range[m],effective_angle[deg],sensor_type(1:camera 2:lidar 3:MWR),cycle_time(this should be multiplied value of 0.01),recognition_delay(this should be multiplied value of 0.01 and this should be les than cycle time)
-180.0,81.0,0.0,20.0,360.0,2,0.1,0.0
-100.0,100.0,0.0,25.0,360.0,3,0.1,0.0
-263.0,62.0,270.0,10.0,360.0,1,0.4,0.1

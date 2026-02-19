@@ -4,7 +4,10 @@ from dataclasses import dataclass
 
 import matplotlib.pyplot as plt
 import numpy as np
-from map_constructor import BaseMap, GridMap, MipMap, Link, Node, Point
+try:
+    from core.map_constructor import BaseMap, GridMap, MipMap, Link, Node, Point
+except ModuleNotFoundError:
+    from map_constructor import BaseMap, GridMap, MipMap, Link, Node, Point
 
 plt.style.use("ggplot")
 plt.rcParams["font.family"] = "Times New Roman"
@@ -358,7 +361,10 @@ class MovingSimulator:
                 fc="k",
                 ec="k",
             )
+        # ax.set_xlim(30, 70)
+        # ax.set_ylim(30, 70)
         plt.show()
+        plt.savefig("trajectory.png")
         plt.close()
     
     def plot_vel(self):

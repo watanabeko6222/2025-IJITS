@@ -269,33 +269,33 @@ class GridMap(BaseMap):
         for link in self.links.values():
             link: Link
             r = link.corner.viz_poly
+            r.set_color("blue")
             r = copy(r)
             ax.add_patch(r)
-            plt.plot(
-                [link.entrance_point.x, link.exit_point.x],
-                [link.entrance_point.y, link.exit_point.y],
-                color="black",
-                marker="o",
-                markersize=1,
-                linestyle="dotted",
-            )
+            # plt.plot(
+            #     [link.entrance_point.x, link.exit_point.x],
+            #     [link.entrance_point.y, link.exit_point.y],
+            #     color="black",
+            #     marker="o",
+            #     markersize=1,
+            #     linestyle="dotted",
+            # )
         for node in self.nodes.values():
             node: Node
             r = node.corner.viz_poly
-            r.set_color("blue")
+            r.set_color("red")
             r = copy(r)
-            plt.text(node.center.x, node.center.y, node.id, color="blue", fontsize=10, ha="center", va="center")
-            for entrance_point in node.entrance_point_list:
-                plt.scatter(entrance_point.x, entrance_point.y, color="black", marker="*", s=50)
+            # plt.text(node.center.x, node.center.y, node.id, color="blue", fontsize=10, ha="center", va="center")
+            # for entrance_point in node.entrance_point_list:
+            #     plt.scatter(entrance_point.x, entrance_point.y, color="black", marker="*", s=50)
             ax.add_patch(r)
-        ax.set_title(
-            f"{self.y_num}x{self.x_num} One-way Map" #\nLink Length={self.link_length}, Link Width={self.link_width}"
-        )
         ax.set_xlabel("x [m]")
         ax.set_ylabel("y [m]")
+        ax.set_ylim(-10, self.link_length * (self.y_num-1) + 10)
+        ax.set_xlim(-10, self.link_length * (self.x_num-1) + 10)
         plt.savefig("grid_map.png")
-        plt.show()
-        plt.close()
+        # plt.show()
+        # plt.close()
 
 
 class MipMap(BaseMap):
@@ -471,13 +471,13 @@ class MipMap(BaseMap):
         plt.ylim(-50, 100)
         # plt.grid()
         plt.savefig("kashiwa_map.png")
-        plt.show()
-        plt.close()
+        # plt.show()
+        # plt.close()
 
 
 if __name__ == "__main__":
-    # grid_map = GridMap(50.0, 4.0, 1, 3)
-    # grid_map.visualize()
+    grid_map = GridMap(50.0, 4.0, 3, 3)
+    grid_map.visualize()
 
     kashiwa_map = MipMap(config_dir_path="/home/iml-n-5/sim_2dEKF/core/config/kashiwa_3x3")
     kashiwa_map.visualize()
