@@ -184,7 +184,7 @@ class BasePosVelSensor(BaseInfo):
 
 class GNSS(BasePosSensor):
     def __init__(self, pos_std, fps, do_calc_vel=False, do_clac_theta=False) -> None:
-        super().__init__(pos_std=4.5, fps=1, do_calc_vel=do_calc_vel, do_clac_theta=do_clac_theta)
+        super().__init__(pos_std, fps, do_calc_vel=do_calc_vel, do_clac_theta=do_clac_theta)
 
     def is_visible(self, x, y):
         return True

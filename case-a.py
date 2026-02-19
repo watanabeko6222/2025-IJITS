@@ -11,7 +11,7 @@ from core.map_constructor import BaseMap, GridMap, MipMap, Point, Link, Node
 from core.moving_generator import MovingSimulator, TP_State
 from core.sensor import GNSS, LiDAR, Camera, RadarWithCAN, Radar, WheelVel
 
-from base_trial import BaseTrial, SensorPlacement
+from base_trial import BaseTrial
 
 plt.style.use("default")
 plt.rcParams["font.family"] = "Times New Roman"
@@ -45,9 +45,7 @@ if __name__ == "__main__":
         is_dangerous=False,
         is_connected=False,
     )
-    s = [
-        SensorPlacement(type_name="Radar", node_id=5, angle=np.pi)
-        ]
+    s = []
     exp = BaseTrial(m, s, target_node_id=5)
     # exp.visualize_map(draw_result=False)
     save_dir = os.path.join("plot", os.path.splitext(os.path.basename(__file__))[0])
@@ -66,7 +64,3 @@ if __name__ == "__main__":
     )
     plt.rcParams["font.size"] = 20
 
-    print(exp.metrics["prob_error"])
-    txt_path = os.path.join(save_dir, "prob_error.txt")
-    with open(txt_path, "w") as f:
-        f.write(str(exp.metrics["prob_error"]))
