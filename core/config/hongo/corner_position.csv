@@ -1,0 +1,7 @@
+g_x,g_y,node,baranch_link_id_1,branch_link_id_2,type(0:normal 1:one point corner 2:45-deg corner),length for 45-deg corner(preset typical values -1.0: sqrt of 2.0m -2.0:2.0m)
+-1.0,-1.0,1,2,7,2,-1.0
+-1.0,-1.0,2,2,3,2,-1.0
+-1.0,-1.0,3,3,4,2,-1.0
+-1.0,-1.0,4,4,5,2,-1.0
+-1.0,-1.0,5,5,6,2,-1.0
+-1.0,-1.0,6,6,7,2,-1.0
